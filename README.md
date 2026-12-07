@@ -1,6 +1,6 @@
 # agent-setup
 
-A shared registry of **20 reusable skills** for Claude Code, Codex, and Cursor, with their supporting references, examples, licenses, and agent metadata.
+A shared registry of **20 reusable skills** for Claude Code, Codex, Cursor, and Copilot, with their supporting references, examples, licenses, and agent metadata.
 
 Each skill lives once in this checkout. Setup creates links so the apps read the same files, without copying or converting them.
 
@@ -118,8 +118,13 @@ The piped installer requires Git and keeps its checkout at `~/.local/share/agent
 | Codex | `~/.agents/skills/<name>` | `<checkout>/skills/<name>` |
 | Cursor | `~/.agents/skills/<name>` | Same folder |
 | Claude Code | `~/.claude/skills/<name>` | Same folder |
+| Copilot | `~/.copilot/skills/<name>` | Same folder |
 
 Codex and Claude support symlinked skill folders, and Cursor discovers the shared `~/.agents/skills/` directory. See the official [Codex](https://learn.chatgpt.com/docs/build-skills), [Claude Code](https://code.claude.com/docs/en/skills), and [Cursor](https://cursor.com/docs/skills) documentation.
+
+Copilot gets an explicit personal skill location; see the [Copilot skills documentation](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills). Discovery depends on the app/version and its configured skill locations.
+
+On Windows, run setup in Git Bash with Windows Developer Mode enabled or from an elevated terminal. Setup requires native symlinks and reports an error if it cannot create them, rather than allowing Git Bash to silently copy folders. Rerunning setup replaces identical copies and backs up differing copies before linking them.
 
 Keep the checkout in place. If you move it, rerun setup to repair the links. Restart existing agent sessions if newly linked skills do not appear. App installations, credentials, MCP connections, and specialized dependencies such as Prisma are configured separately.
 

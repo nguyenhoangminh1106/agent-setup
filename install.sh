@@ -71,11 +71,28 @@ link_path() {
   fi
   retire_path "$destination" "$target"
   mkdir -p "$(dirname "$destination")"
-  ln -s "$target" "$destination"
+  case "$OSTYPE" in
+    msys*|cygwin*)
+      # Refuse Git Bash's copy fallback when native symlinks are unavailable.
+      if ! MSYS="${MSYS:+$MSYS }winsymlinks:nativestrict" \
+        CYGWIN="${CYGWIN:+$CYGWIN }winsymlinks:nativestrict" \
+        ln -s "$target" "$destination"; then
+        echo "ERROR: could not create a native symlink at $destination. Enable Windows Developer Mode or run Git Bash as administrator, then rerun setup." >&2
+        return 1
+      fi
+      ;;
+    *)
+      ln -s "$target" "$destination"
+      ;;
+  esac
+  if [[ ! -L "$destination" || ! "$destination" -ef "$target" ]]; then
+    echo "ERROR: $destination is not a shared link to $target" >&2
+    return 1
+  fi
 }
 
 # Remove stale links belonging to this checkout after skills are removed or moved.
-for skill_root in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.codex/skills" "$HOME/.cursor/skills"; do
+for skill_root in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.copilot/skills" "$HOME/.codex/skills" "$HOME/.cursor/skills"; do
   for installed_skill in "$skill_root"/*; do
     [[ -L "$installed_skill" ]] || continue
     target="$(readlink "$installed_skill")"
@@ -88,16 +105,17 @@ done
 for ((i = 0; i < ${#SKILL_NAMES[@]}; i++)); do
   name="${SKILL_NAMES[$i]}"
   skill_dir="${SKILL_DIRS[$i]}"
-  # Codex and Cursor discover ~/.agents/skills; Claude uses its own skill root.
+  # Keep explicit app roots alongside the shared Codex/Cursor discovery root.
   link_path "$skill_dir" "$HOME/.agents/skills/$name"
   link_path "$skill_dir" "$HOME/.claude/skills/$name"
+  link_path "$skill_dir" "$HOME/.copilot/skills/$name"
 
   # Retire only this registry's old copies and links, never whole app directories.
   retire_path "$HOME/.claude/commands/$name.md" "$skill_dir/SKILL.md"
   retire_path "$HOME/.cursor/commands/$name.md" "$skill_dir/SKILL.md"
   retire_path "$HOME/.codex/prompts/$name.md" "$skill_dir/SKILL.md"
   for legacy_root in "$HOME/.codex/skills" "$HOME/.cursor/skills"; do
-    if [[ "$legacy_root" -ef "$HOME/.agents/skills" || "$legacy_root" -ef "$HOME/.claude/skills" ]]; then
+    if [[ "$legacy_root" -ef "$HOME/.agents/skills" || "$legacy_root" -ef "$HOME/.claude/skills" || "$legacy_root" -ef "$HOME/.copilot/skills" ]]; then
       continue
     fi
     retire_path "$legacy_root/$name" "$skill_dir"
@@ -110,6 +128,7 @@ echo "Shared skill source: $SOURCE_DIR/skills"
 echo "Skills (${#SKILL_NAMES[@]}): ${SKILL_NAMES[*]}"
 echo " - Codex / Cursor: ~/.agents/skills/<name> → source folder"
 echo " - Claude Code:    ~/.claude/skills/<name> → source folder"
+echo " - Copilot:        ~/.copilot/skills/<name> → source folder"
 if [[ -n "$BACKUP_DIR" ]]; then
   echo "Previous local files that differed were preserved in: $BACKUP_DIR"
 fi

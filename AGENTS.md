@@ -4,7 +4,7 @@ Shared repository instructions for coding agents. Claude Code imports this file 
 
 ## What this repo is
 
-A shared registry of 20 reusable skills for Claude Code, Codex, and Cursor. Skill folders are fresh copies of the selected current local skills, including supporting resources and metadata. `skills/<name>/SKILL.md` is the canonical entrypoint. Keep skills as sibling folders so their relative links remain valid.
+A shared registry of 20 reusable skills for Claude Code, Codex, Cursor, and Copilot. Skill folders are fresh copies of the selected current local skills, including supporting resources and metadata. `skills/<name>/SKILL.md` is the canonical entrypoint. Keep skills as sibling folders so their relative links remain valid.
 
 ## Installing / updating
 
@@ -16,7 +16,7 @@ A shared registry of 20 reusable skills for Claude Code, Codex, and Cursor. Skil
 curl -fsSL https://raw.githubusercontent.com/nguyenhoangminh1106/agent-setup/main/install.sh | bash
 ```
 
-Codex and Cursor discover links in `~/.agents/skills/<name>`. Claude Code follows links in `~/.claude/skills/<name>`. All links point to the same checkout folders; there is no per-app conversion or copied installation.
+Codex and Cursor discover links in `~/.agents/skills/<name>`. Claude Code follows links in `~/.claude/skills/<name>`. Copilot gets links in `~/.copilot/skills/<name>`. All links point to the same checkout folders; there is no per-app conversion or copied installation. Windows setup requires native symlinks and refuses Git Bash's symlink-copy fallback.
 
 Local edits are immediately shared. Push and pull to update other machines; rerun setup after adding/removing skills or moving the checkout. Setup preserves differing previous local files under `~/.local/state/agent-setup/backups/` and removes dangling skill links into this checkout. It leaves unrelated local skills and plugins alone. Do not run setup against the user's real home unless installation is part of the request.
 
