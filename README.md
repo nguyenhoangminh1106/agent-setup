@@ -1,6 +1,6 @@
 # agent-setup
 
-A shared registry of **20 reusable skills** for Claude Code, Codex, Cursor, and Copilot, with their supporting references, examples, licenses, and agent metadata.
+A shared registry of **21 reusable skills** for Claude Code, Codex, Cursor, and Copilot, with their supporting references, examples, licenses, and agent metadata.
 
 Each skill lives once in this checkout. Setup creates links so the apps read the same files, without copying or converting them.
 
@@ -41,6 +41,8 @@ agent-setup/
 │   │   └── SKILL.md
 │   ├── resolve-conflicts-safely/
 │   │   └── SKILL.md
+│   ├── review-flow/
+│   │   └── SKILL.md
 │   ├── review-rebuild/
 │   │   ├── SKILL.md
 │   │   └── agents/
@@ -64,7 +66,7 @@ agent-setup/
 └── README.md
 ```
 
-All 20 skill folders are listed above. Each contains `SKILL.md`; supporting files remain inside that skill’s `agents/`, `references/`, or `rules/` folders. Skill folders are siblings so links such as `../current-work/SKILL.md` work in the repository and through installed paths.
+All 21 skill folders are listed above. Each contains `SKILL.md`; supporting files remain inside that skill’s `agents/`, `references/`, or `rules/` folders. Skill folders are siblings so links such as `../current-work/SKILL.md` work in the repository and through installed paths.
 
 `AGENTS.md` holds the shared repository instructions. `CLAUDE.md` contains only `@AGENTS.md`, importing those same instructions for Claude Code. Update shared rules in `AGENTS.md` once.
 
@@ -84,6 +86,7 @@ The categories below group skills by purpose without adding another directory le
 | Git | [resolve-conflicts-safely](skills/resolve-conflicts-safely/SKILL.md) | Resolve conflicts while preserving both sides' intended behavior. |
 | Documentation | [codebase-study-pack](skills/codebase-study-pack/SKILL.md) | Create deep, navigable technical study packs. |
 | Documentation | [feature-summary](skills/feature-summary/SKILL.md) | Explain scoped changes, business purpose, and UI testing. |
+| Documentation | [review-flow](skills/review-flow/SKILL.md) | Walk through local changes in execution order for newcomers. |
 | Documentation | [summarize-changes](skills/summarize-changes/SKILL.md) | Write a short, plain-English summary of scoped changes. |
 | Documentation | [pr-description](skills/pr-description/SKILL.md) | Combine a change summary with existing screenshots in a PR draft. |
 | Data | [db-unsync-fix](skills/db-unsync-fix/SKILL.md) | Generate manual SQL for branch-related Prisma schema drift. **Prisma-specific.** |

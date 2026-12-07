@@ -4,7 +4,7 @@ Shared repository instructions for coding agents. Claude Code imports this file 
 
 ## What this repo is
 
-A shared registry of 20 reusable skills for Claude Code, Codex, Cursor, and Copilot. Skill folders are fresh copies of the selected current local skills, including supporting resources and metadata. `skills/<name>/SKILL.md` is the canonical entrypoint. Keep skills as sibling folders so their relative links remain valid.
+A shared registry of 21 reusable skills for Claude Code, Codex, Cursor, and Copilot. Skill folders are fresh copies of the selected current local skills, including supporting resources and metadata. `skills/<name>/SKILL.md` is the canonical entrypoint. Keep skills as sibling folders so their relative links remain valid.
 
 ## Installing / updating
 
@@ -25,7 +25,7 @@ Local edits are immediately shared. Push and pull to update other machines; reru
 - Planning and scope: `argue-to-clarify`, `current-work`.
 - Coding and review: `minimal-coding`, `review-rebuild`, `clean-ai-comments`.
 - Git: `name-branch`, `name-commit`, `resolve-conflicts-safely`.
-- Documentation: `codebase-study-pack`, `feature-summary`, `summarize-changes`, `pr-description`.
+- Documentation: `codebase-study-pack`, `feature-summary`, `review-flow`, `summarize-changes`, `pr-description`.
 - Data: `db-unsync-fix` (Prisma-specific), `query-db`, `seed-data`.
 - UI and testing: `frontend-design`, `ui-polish`, `testing-instructions`, `ui-test`.
 - Skill tooling: `find-skills`.
