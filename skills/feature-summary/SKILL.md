@@ -73,7 +73,7 @@ The skill will read the diff, resolve DB access if relevant, use query-db for re
 
 ### 🎯 What This Work Does
 
-2–4 sentences explaining the business purpose. Answer: *what problem does this solve, or what capability does it add, from a user or product perspective?* Avoid implementation jargon — write as if explaining to a PM.
+Use [summarize-changes](../summarize-changes/SKILL.md) with the established scope, or reuse its summary if it still matches the work. Build on that summary in 2–4 plain-English sentences explaining the problem solved or capability added from a user or product perspective.
 
 
 ### 📦 Changes at a Glance

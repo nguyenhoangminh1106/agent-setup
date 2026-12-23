@@ -6,8 +6,12 @@ description: Explain code, a diff, or a PR in simple words for review. Use for "
 # Explain like I'm five
 
 Answer only in chat. Never edit files or create a report. Read the requested
-code and its context first. For "my changes", use [current-work](../current-work/SKILL.md)
-to identify the relevant changes. Don't guess at missing code or intent.
+code and its context first. Don't guess at missing code or intent.
+
+For "my changes" or a named feature, fix, branch, PR, commit, or range, use
+[current-work](../current-work/SKILL.md) to identify the relevant changes.
+Reuse an existing scope if the target and repository state still match.
+For a standalone snippet or supplied diff, explain only what was provided.
 
 1. Start with one sentence about what changes for the person using it.
 2. Walk through each added and removed line in order, citing the file and

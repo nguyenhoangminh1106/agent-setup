@@ -110,6 +110,10 @@ styling is as valuable as adding it.
 
 ## 5. Fix the UI with the smallest necessary change
 
+Apply [minimal-coding](../minimal-coding/SKILL.md) to authorized UI repairs.
+Reuse the established UI scope and follow its minimal-diff, component reuse,
+type-safety, and validation rules. Keep any cleanup within those repairs.
+
 Prefer presentation changes: classes, styles, layout wrappers, style variants,
 and existing primitives. Preserve working interactions and business behavior.
 

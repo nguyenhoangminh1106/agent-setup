@@ -13,7 +13,9 @@ Make the smallest realistic data setup needed for the requested test, using the 
 - **Execute:** A request to seed data authorizes the scoped fixture setup. When an execution workflow such as ui-test requests missing fixtures for an authorized local test, proceed with the minimum required synthetic data in the verified designated test environment, unless the user restricted writes. Do not ask again for setup already covered by that authorization. If the target or permission is unclear, finish the reviewable plan and ask only for the missing decision.
 - **Cleanup:** Remove this run's disposable data or conditionally restore its recorded changes. Reuse the original run's manifest rather than guessing records from names.
 
-Reuse the caller's feature scope, acceptance criteria, environment, and test identities. Otherwise read the relevant repository instructions, owning code, schema, and fixture conventions. Do not broaden a named feature into a database-wide seeding task. Reuse existing safe records when they already cover the required state.
+Reuse the caller's feature scope, acceptance criteria, environment, and test identities. If no current scope is available and the requested fixtures depend on current work or a named feature or fix, use [current-work](../current-work/SKILL.md) before choosing records. Scope discovery does not authorize writes.
+
+Read the relevant repository instructions, owning code, schema, and fixture conventions as needed. Do not broaden a named feature into a database-wide seeding task. Reuse existing safe records when they already cover the required state.
 
 ## Verify the target before writes
 
