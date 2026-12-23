@@ -22,6 +22,7 @@ agent-setup/
 │   │   └── references/
 │   ├── db-unsync-fix/
 │   │   └── SKILL.md
+│   ├── explain-like-five/
 │   ├── feature-summary/
 │   │   └── SKILL.md
 │   ├── find-skills/
@@ -41,7 +42,6 @@ agent-setup/
 │   │   └── SKILL.md
 │   ├── resolve-conflicts-safely/
 │   │   └── SKILL.md
-│   ├── review-flow/
 │   │   └── SKILL.md
 │   ├── review-rebuild/
 │   │   ├── SKILL.md
@@ -85,8 +85,8 @@ The categories below group skills by purpose without adding another directory le
 | Git | [name-commit](skills/name-commit/SKILL.md) | Generate a conventional commit message. |
 | Git | [resolve-conflicts-safely](skills/resolve-conflicts-safely/SKILL.md) | Resolve conflicts while preserving both sides' intended behavior. |
 | Documentation | [codebase-study-pack](skills/codebase-study-pack/SKILL.md) | Create deep, navigable technical study packs. |
+| Documentation | [explain-like-five](skills/explain-like-five/SKILL.md) | Explain changes line by line in simple words, directly in chat. |
 | Documentation | [feature-summary](skills/feature-summary/SKILL.md) | Explain scoped changes, business purpose, and UI testing. |
-| Documentation | [review-flow](skills/review-flow/SKILL.md) | Walk through local changes in execution order for newcomers. |
 | Documentation | [summarize-changes](skills/summarize-changes/SKILL.md) | Write a short, plain-English summary of scoped changes. |
 | Documentation | [pr-description](skills/pr-description/SKILL.md) | Combine a change summary with existing screenshots in a PR draft. |
 | Data | [db-unsync-fix](skills/db-unsync-fix/SKILL.md) | Generate manual SQL for branch-related Prisma schema drift. **Prisma-specific.** |
